@@ -1,73 +1,131 @@
-# React + TypeScript + Vite
+# Peer Awards Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript + Vite frontend for a classroom peer awards system.
 
-Currently, two official plugins are available:
+This app provides an interactive student/admin interface for suggesting award titles, nominating classmates, voting, and reviewing final results.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project overview
 
-## React Compiler
+The frontend is built with:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `React` + `TypeScript`
+- `Vite`
+- `Zustand` for auth state management
+- `React Router v7` for protected routes
+- `Axios` for HTTP requests
+- `Tailwind CSS` for styling
+- `Framer Motion` for animations
+- `react-hot-toast` for notifications
+- `lucide-react` for icons
 
-## Expanding the ESLint configuration
+## App features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Student experience
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- login with USN and OTP
+- student dashboard with quick actions
+- suggest new award titles
+- view and vote on suggested titles
+- nominate classmates for awards
+- cast final votes
+- view award results
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Admin experience
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- admin dashboard with live statistics
+- manage award titles and nominations
+- finalize award rounds
+- view final results
+
+## Architecture
+
+### Routing
+
+Routes are defined in `src/App.tsx`:
+
+- `/login` — authentication page
+- `/student/dashboard`, `/student/titles`, `/student/nominations`, `/student/vote`, `/student/results`
+- `/admin/dashboard`, `/admin/titles`, `/admin/nominations`, `/admin/finalize`, `/admin/results`
+
+Authenticated routes are protected by role-based guards.
+
+### Authentication
+
+Auth state is stored in `src/store/authStore.ts` and persisted by `localStorage`.
+
+- tokens are added to requests by the Axios interceptor in `src/api/axios.ts`
+- unauthorized responses redirect users to `/login`
+- app bootstraps by verifying `/auth/me` on load
+
+### API contract
+
+The frontend expects the backend API base URL to be configured via:
+
+```env
+VITE_API_BASE_URL=http://localhost:4000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app calls endpoints such as:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `POST /api/auth/send-otp`
+- `POST /api/auth/verify-otp`
+- `GET /api/auth/me`
+- `GET /api/titles`
+- `POST /api/titles`
+- `POST /api/titles/vote`
+- `GET /api/final/admin/stats`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Folder structure
+
+Important files and directories:
+
+- `src/main.tsx` — application entry point
+- `src/App.tsx` — routes and auth guards
+- `src/api/axios.ts` — Axios instance and interceptors
+- `src/store/authStore.ts` — authentication store
+- `src/types/index.ts` — shared TypeScript interfaces
+- `src/pages/LoginPage.tsx` — login page and OTP flow
+- `src/components/layout/StudentLayout.tsx` — student layout shell
+- `src/components/layout/AdminLayout.tsx` — admin layout shell
+- `src/pages/student` — student workflow pages
+- `src/pages/admin` — admin workflow pages
+- `src/components/ui` — reusable UI components
+
+## Setup
+
+### Requirements
+
+- Node.js 20+
+- npm
+
+### Install dependencies
+
+```bash
+npm install
 ```
+
+### Local development
+
+```bash
+npm run dev
+```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+## Notes
+
+- This repository contains only the frontend application.
+- A compatible backend is required for authentication and awards APIs.
+- Update `src/types/index.ts` if backend response shapes change.
+
+---
