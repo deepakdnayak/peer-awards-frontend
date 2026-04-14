@@ -18,6 +18,7 @@ import AdminNominationsPage from './pages/admin/AdminNominationsPage';
 import AdminFinalizePage from './pages/admin/AdminFinalizePage';
 import AdminResultsPage from './pages/admin/AdminResultsPage';
 import LoadingSpinner from './components/ui/LoadingSpinner';
+import NotFoundPage from './pages/NotFoundPage';
 
 function RequireAuth({ children, role }: { children: JSX.Element; role?: 'admin' | 'student' }) {
   const { user, token } = useAuthStore();
@@ -81,7 +82,7 @@ export default function App() {
           <Route path="results" element={<AdminResultsPage />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
