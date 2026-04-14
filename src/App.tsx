@@ -82,6 +82,7 @@ export default function App() {
           <Route path="results" element={<AdminResultsPage />} />
         </Route>
 
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
